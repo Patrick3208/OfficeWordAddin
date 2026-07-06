@@ -1,0 +1,10 @@
+# SSL certificates — DO NOT commit
+*.crt
+*.key
+
+# Build outputs
+/dist
+/node_modules
+
+# Original GitHub copies (not needed for project)
+/manifest-configurations/

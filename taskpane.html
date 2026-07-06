@@ -1,0 +1,55 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 16px; }
+        button { padding: 10px 20px; font-size: 14px; cursor: pointer; }
+        #status { margin-top: 12px; font-size: 13px; }
+    </style>
+</head>
+
+<body>
+    <h2>Hello World</h2>
+    <p>Click the button to insert "Hello world!" into the document.</p>
+    <button id="helloButton">Say hello</button>
+    <div id="status"></div>
+
+    <script>
+        var statusEl = document.getElementById("status");
+
+        function showStatus(msg, isError) {
+            statusEl.textContent = msg;
+            statusEl.style.color = isError ? "red" : "green";
+        }
+
+        showStatus("Page loaded. Checking Office.js...");
+
+        if (typeof Office === "undefined") {
+            showStatus("ERROR: Office.js not loaded!", true);
+        } else {
+            showStatus("Office.js loaded. Waiting for Office.onReady...");
+
+            Office.onReady(function (info) {
+                showStatus("Office.onReady fired. Host: " + (info && info.host || "?"));
+                document.getElementById("helloButton").onclick = sayHello;
+            });
+        }
+
+        function sayHello() {
+            showStatus("Inserting text...");
+            Word.run(function (context) {
+                context.document.body.insertParagraph("Hello World", Word.InsertLocation.start);
+                return context.sync();
+            }).then(function () {
+                showStatus("Done! 'Hello World' inserted.");
+            }).catch(function (error) {
+                showStatus("Error: " + ((error && error.message) || error), true);
+            });
+        }
+    </script>
+</body>
+</html>
